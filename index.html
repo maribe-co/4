@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding — Карина &amp; Ян</title>
+  <meta name="description" content="Свадебное приглашение — программа, локация, пожелания и анкета гостя." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#f3ede3;
+      --paper:#f7f1e8;
+      --paper-2:#efe6da;
+      --wine:#7a0f1b;
+      --wine-2:#5e0b14;
+      --ink:#2a2524;
+      --muted:#6e5f5c;
+      --line:rgba(42,37,36,.18);
+      --shadow:0 18px 48px rgba(26,18,18,.22);
+      --radius:22px;
+      --max:440px;
+      --pad:18px;
+      --script:"Great Vibes", ui-serif, Georgia, "Times New Roman", serif;
+      --serif:"Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
+      --sans:"Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 760px at 50% -10%, #fff9f0 0%, #f0e6d7 55%, #e6d7c4 100%);
+      color:var(--ink);
+      font-family:var(--sans);
+      letter-spacing:.01em;
+    }
+
+    .app{
+      width:100%;
+      max-width:var(--max);
+      margin:0 auto;
+      min-height:100vh;
+      background:linear-gradient(180deg, var(--bg) 0%, #efe5d8 100%);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    @media (max-width:520px){ .app{box-shadow:none} }
+
+    /* --- shared --- */
+    .section{ padding:22px var(--pad); }
+    .center{text-align:center}
+
+    .script{
+      font-family:var(--script);
+      font-weight:400;
+      color:rgba(122,15,27,.92);
+      letter-spacing:.02em;
+    }
+
+    .kicker{
+      font-family:var(--serif);
+      text-transform:uppercase;
+      letter-spacing:.24em;
+      font-size:12px;
+      color:rgba(42,37,36,.55);
+      text-align:center;
+    }
+
+    .t{
+      margin:0;
+      font-size:12px;
+      line-height:1.72;
+      color:var(--muted);
+    }
+
+    .divider{
+      width:92%;
+      height:1px;
+      background:var(--line);
+      margin:16px auto;
+    }
+
+    /* --- hero / header --- */
+    .hero{
+      padding:18px var(--pad) 0;
+      background:
+        radial-gradient(120% 85% at 50% 0%, rgba(122,15,27,.12) 0%, rgba(122,15,27,0) 55%),
+        linear-gradient(180deg, rgba(255,255,255,.40) 0%, rgba(255,255,255,0) 60%);
+    }
+
+    .envelope{
+      width:100%;
+      display:grid;
+      place-items:center;
+      margin-top:2px;
+    }
+
+    .envelope__shape{
+      width:min(310px, 86%);
+      aspect-ratio: 8 / 6;
+      position:relative;
+      background:var(--wine);
+      border-radius:18px;
+      box-shadow:0 22px 55px rgba(30,10,10,.18);
+      overflow:hidden;
+    }
+    .envelope__shape::before{
+      content:"";
+      position:absolute;
+      inset:-22% -10% auto -10%;
+      height:58%;
+      background:linear-gradient(180deg, #a21827 0%, var(--wine) 62%);
+      clip-path:polygon(50% 0%, 0% 100%, 100% 100%);
+      opacity:.95;
+    }
+    .card{
+      position:absolute;
+      left:50%;
+      top:16%;
+      transform:translateX(-50%);
+      width:78%;
+      background:var(--paper);
+      border-radius:10px;
+      border:1px solid rgba(0,0,0,.10);
+      padding:12px 12px 10px;
+      box-shadow:0 12px 30px rgba(15,10,10,.18);
+    }
+    .card__title{
+      font-family:var(--serif);
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:rgba(42,37,36,.60);
+      text-align:center;
+      margin-bottom:6px;
+    }
+    .card__names{
+      text-align:center;
+      font-family:var(--script);
+      font-size:28px;
+      line-height:1;
+      color:rgba(42,37,36,.92);
+      margin:0;
+    }
+    .card__date{
+      margin:10px auto 0;
+      width:88px;
+      height:20px;
+      display:grid;
+      place-items:center;
+      background:rgba(122,15,27,.92);
+      color:#fff;
+      border-radius:10px;
+      font-family:var(--sans);
+      font-size:11px;
+      letter-spacing:.12em;
+    }
+
+    .inviteTitle{
+      margin:18px 0 6px;
+      text-align:center;
+      font-size:34px;
+    }
+
+    /* --- intro block --- */
+    .intro{
+      padding-top:12px;
+      padding-bottom:14px;
+    }
+    .intro .t{
+      max-width:330px;
+      margin:0 auto;
+      text-align:center;
+      color:#6a5a57;
+    }
+
+    /* --- arch photo --- */
+    .archWrap{
+      padding:0 var(--pad) 10px;
+    }
+    .arch{
+      width:100%;
+      max-width:360px;
+      margin:10px auto 0;
+      aspect-ratio: 4 / 3;
+      border-radius:999px 999px 26px 26px;
+      overflow:hidden;
+      border:10px solid rgba(122,15,27,.9);
+      box-shadow:0 18px 40px rgba(20,12,12,.18);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.16) 100%),
+        url("https://img.freepik.com/premium-photo/groom-gently-hugs-bride-beautiful-lace-dress-with-bouquet-fresh-flowers-wedding-photo-session_169016-11239.jpg?semt=ais_items_boosted&w=740") center/cover no-repeat;
+    }
+
+    /* --- program --- */
+    .wineBand{
+      background:linear-gradient(180deg, var(--wine) 0%, var(--wine-2) 100%);
+      color:#fff;
+      padding:22px var(--pad);
+    }
+    .wineBand .script{ color:rgba(255,255,255,.92) }
+    .wineBand .t{ color:rgba(255,255,255,.78) }
+
+    .week{
+      margin:14px auto 0;
+      max-width:360px;
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:6px;
+      font-size:10px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      opacity:.95;
+    }
+    .week div{ text-align:center; }
+
+    .days{
+      margin:8px auto 0;
+      max-width:360px;
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:6px;
+      font-weight:500;
+      font-size:12px;
+      opacity:.95;
+    }
+    .days div{
+      text-align:center;
+      padding:8px 0;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);
+    }
+    .days .active{
+      background:#fff;
+      color:var(--wine);
+      border-color:rgba(255,255,255,.9);
+      box-shadow:0 10px 26px rgba(0,0,0,.18);
+      font-weight:600;
+    }
+
+    .timeline{
+      margin:16px auto 0;
+      max-width:360px;
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:16px;
+      overflow:hidden;
+    }
+    .row{
+      display:grid;
+      grid-template-columns:72px 1fr;
+      gap:10px;
+      padding:10px 12px;
+      border-top:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.06);
+    }
+    .row:first-child{border-top:none}
+    .time{
+      font-weight:600;
+      letter-spacing:.10em;
+      font-size:12px;
+      opacity:.98;
+    }
+    .event{
+      font-size:12px;
+      line-height:1.35;
+      opacity:.92;
+    }
+
+    /* --- floral background sections --- */
+    .floral{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.0) 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='520' viewBox='0 0 320 520'%3E%3Crect width='320' height='520' fill='%23f3ede3'/%3E%3Cg opacity='.18'%3E%3Cpath d='M-20 80c60-40 120 30 170-10s70-70 160-40' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3Cpath d='M-30 250c80-55 140 45 220-5s90-95 170-60' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3Cpath d='M-40 420c75-40 150 25 220-20s90-80 170-55' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3C/g%3E%3Cg opacity='.22'%3E%3Ccircle cx='58' cy='120' r='22' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3Ccircle cx='82' cy='100' r='16' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3Ccircle cx='255' cy='320' r='22' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3Ccircle cx='230' cy='345' r='16' fill='none' stroke='%237a0f1b' stroke-width='2'/%3E%3C/g%3E%3Csvg%3E") center/cover no-repeat;
+    }
+
+    .postcard{
+      max-width:360px;
+      margin:0 auto;
+      background:rgba(247,241,232,.86);
+      border:1px solid rgba(42,37,36,.14);
+      border-radius:18px;
+      padding:14px 14px 12px;
+      box-shadow:0 18px 40px rgba(20,12,12,.12);
+    }
+
+    /* --- location stamp --- */
+    .stamp{
+      width:100%;
+      max-width:360px;
+      margin:0 auto 12px;
+      background:rgba(122,15,27,.96);
+      border-radius:26px;
+      padding:12px 12px 14px;
+      position:relative;
+    }
+    .stamp::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:0;
+      transform:translate(-50%,-50%);
+      width:46px;
+      height:46px;
+      border-radius:999px;
+      background:rgba(122,15,27,.96);
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+    }
+    .stamp__frame{
+      background:rgba(255,255,255,.94);
+      border-radius:14px;
+      overflow:hidden;
+      padding:8px;
+    }
+    .stamp__photo{
+      height:110px;
+      border-radius:10px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.06) 0%, rgba(0,0,0,.28) 100%),
+        url("https://avatars.mds.yandex.net/i?id=c1b9b0e3168f0ec21957c464fc05a6eb_l-7018221-images-thumbs&n=13") center/cover no-repeat;
+    }
+    .stamp__cap{
+      margin-top:8px;
+      text-align:center;
+      font-family:var(--serif);
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.92);
+      opacity:.95;
+    }
+    .locLines{
+      margin:10px auto 0;
+      max-width:360px;
+      text-align:center;
+      font-size:12px;
+      line-height:1.55;
+      color:#6a5a57;
+    }
+    .locLines strong{ color:var(--ink); font-weight:600; }
+
+    /* --- cards with small illustrations --- */
+    .miniTitle{
+      font-family:var(--script);
+      font-size:30px;
+      text-align:center;
+      margin:0 0 10px;
+      color:rgba(122,15,27,.92);
+    }
+    .miniIconRow{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin:6px 0 8px;
+      opacity:.9;
+      color:rgba(122,15,27,.92);
+      font-size:20px;
+    }
+
+    /* --- gallery collage --- */
+    .collageWrap{
+      background:linear-gradient(180deg, var(--wine) 0%, var(--wine-2) 100%);
+      color:#fff;
+      padding:22px var(--pad);
+    }
+    .collageWrap .t{ color:rgba(255,255,255,.80) }
+    .collage{
+      margin:12px auto 0;
+      max-width:360px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+    }
+    .ph{
+      border-radius:14px;
+      overflow:hidden;
+      min-height:86px;
+      background:#fff;
+      box-shadow:0 12px 26px rgba(0,0,0,.18);
+      border:2px solid rgba(255,255,255,.14);
+      background-size:cover;
+      background-position:center;
+    }
+    .ph1{background-image:url("https://avatars.mds.yandex.net/i?id=b566a40d394b4ff7256aec29be1e01ce_l-5243680-images-thumbs&n=13")}
+    .ph2{background-image:url("https://avatars.mds.yandex.net/i?id=9d23e8af0a45740e0619904c4927e498_l-9289427-images-thumbs&n=13")}
+    .ph3{background-image:url("https://avatars.mds.yandex.net/i?id=038be8344ab03c5dd98628cbb3f5bfa0_l-4937453-images-thumbs&n=13")}
+    .ph4{background-image:url("https://img.freepik.com/premium-photo/wedding-ceremony-newlyweds-pier_419896-19382.jpg?semt=ais_hybrid&w=740&q=80")}
+    .ph5{background-image:url("https://yandex-images.clstorage.net/xf5ou0183/34e602Bd/LzR7tAmLm3cNio2km02jTGHl1BRvkluLsanJ5gJxZcK7Riqi9fvX9_9JFn8PVBbGZBcsKCXfWXklwEnlGT8wfIoQDpAcDz6TfYrc4CvpYuyg5IDVu6MPqiHpvHbCV5YFvAFMdZaJcOB47dYPujEHUsAD775BvkztwLRaBRuflgvPlAtnqQj5UM0ITeLafvF9caUiFs0xvfg2ygvSpib2ZSyzfCUFeYJyq11kXAthdAQTEqzdlV38DsO3iIU63dY6_RZpxntomuGMGW-QSc0TLFA1wmXe4e0rtjtoI4U35Ge8QY_Hx7kSEXqetH84sbWW4QBcLSccP4wgpqnUae63CVxGKCVoyslzTCmuEOoesrxi52LknwBeWUcrOiNnxicU3uOOB3cro7B6LCV9ixGlhuBAPpzn7QyNMFRJx6jdlpretJmFK_v44I97TwAIb2I_Ejdg568B72kUqSjxhzYVxT4zXTelurORuu0Gn8pRppbgMO8c5r_NT0GFeofYTMRanVRapCqK2SEd6K2g-DyTfGI2gBTNM42JF2rbYxZF9NTsAe1mRAnwQEi-l04IMgYGc4HeXWQ93g7QddqnuO_kaFxnavRrGzri3nucEfg8Eg5wFIOH_MJOO6VoWDCHlPdGr4MtdRQpYMGITqZdmJEEp0NCfW7Hb5zPQDcrVPlM1Nm_14t02trJEtzY7fKKDDAssNYCp5_ivtlU-wqxtzVXpI5C_eVVC6JgKP0HfvqjllSRw4z89W3-jRB2mNc6rmeIjmUrVkjJiCBOW40TG5yBfDOW09T-Yi-LlAk7c2ZEBIY8Un80N8mwA7sshm0ZUiRVY4J_bJef376y93mXer6GKI5GC2c5WPrjbWiMokm_Mc0z5gN2_zIfSgcbGSMmNKWGvFH911X4gQK5PqZNS2PENMIC_q02jFxPIaXpFanNZDkeRbk12SkZ0v8aPsAqj_CNEcawlD1xzWoFCBuDNeanM")}
+    .ph6{background-image:url("https://avatars.mds.yandex.net/i?id=edd6e30e72f373dfab3ac8c3cece934f_l-4239007-images-thumbs&n=13")}
+    .ph7{background-image:url("https://avatars.mds.yandex.net/i?id=71449ea9594d9c70d1ee2cd95971599a_l-5747194-images-thumbs&n=13")}
+    .ph8{background-image:url("https://yandex-images.clstorage.net/xf5ou0183/34e602Bd/LzR7tAmLm3cNio2km02jTGHl1BRvkluLsanJ5gc0cKL7Vv-3AO73kq9pM08PEUOmdALpeMCqOYwQxWzAL4pxmfp1O-BdT-9W2F-p1U4NI3wxxAHAXoOeK_R4bcPHtWBHS8Z6tJZZ8IDJ_rU9yAPEN7EyXA3kO_09EybNhAo-dMi8pVr1Kziq8v2YLAI5zpP-oMbwV80ST2pWuxtRded3ZPxiHsX2OWAy-a4mzTqRF4cDYe1dl20uLFBFGWe63XfLbiV7t2sJmHCfOf5iWn_S74K0Y-QvQ276tsgIgSU095Wfkz3U5DvwwApM5A2q8sZE00LejVb_3D6gtasmeV-U2k90KIQKOjkg3trtwAntEt9DNMA3jtNcKBZJSWCWRgaFzZPfJSdIkmILjFSfG1PG9kJAbS1G791-wgRr10pehCivZ-m3K6m70m96rvE4ftGNoiQiRl5QLPgUSnlhJ3ZVB99BP9UVmXKy2LyGDgtyBjdhoixtRf_dDhOEaoWLnPX5nCeZJnlp-DKsW6-AGb9DHkCE0hWvE1z59LkbU0WWVsQs066m9IiggGjtZ71Io_Rk8HPuDuVvTr8ixegHmN1kCTwH-YVZWzkBnAvuEfp8gI1xNdIVLmFO2_cqKqKGJOTGr4A_d_ca4wKo_jed2CI0lMFgfq3nzn58gfZLVdoc9EvN9LgmaerasX2LX9AJjIIuANagJQxDjhl2CkmCdsYVVf0BD9ZX-MLDeG52vxqDlCdgQxyfdT2s_XBkeVe4XqQKfnd7xNq76wPdqc3DSL4QrWA3MbW9Ew1Zp3koAueU1afMw96nBNpw0_q_FH0I4Af24VD_bsc8XryD9BulmW0Gi583O9Q7G-sg_Zi8Ujp9M55hhmOWDaINKXfbKVLXVUa17pOe16Xa8NB4XHZMOeEF5MFwrV8nXf88AjW6thqcldkPtein2Qp7I0_KXCPZTKHs0-QApsziLwnEOesRBXVEo")}
+    .ph9{background-image:url("https://avatars.mds.yandex.net/i?id=37784e3e612003700f4378affad24b3a_l-5234859-images-thumbs&n=13")}
+
+    /* --- see you block with kids photos --- */
+    .seeYou{
+      padding:22px var(--pad) 34px;
+      background:linear-gradient(180deg, var(--bg) 0%, #efe5d8 100%);
+    }
+    .seeCard{
+      max-width:360px;
+      margin:0 auto;
+      background:rgba(122,15,27,.96);
+      border-radius:26px;
+      padding:14px 14px 16px;
+      color:#fff;
+      box-shadow:0 18px 40px rgba(20,12,12,.14);
+      position:relative;
+    }
+    .seeCard::before{
+      content:"";
+      position:absolute;
+      inset:-1px -1px auto -1px;
+      height:24px;
+      background:
+        radial-gradient(14px 12px at 14px 0, transparent 13px, rgba(243,237,227,.96) 13px) 0 0/28px 100% repeat-x;
+      border-radius:26px 26px 0 0;
+      opacity:.95;
+      transform:translateY(-18px);
+    }
+    .kids{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .kid{
+      border-radius:16px;
+      height:120px;
+      background:#fff;
+      overflow:hidden;
+      border:2px solid rgba(255,255,255,.16);
+      box-shadow:0 12px 26px rgba(0,0,0,.18);
+      background-size:cover;
+      background-position:center;
+    }
+    .kid1{background-image:url("https://avatars.mds.yandex.net/i?id=3d0a533c284ca48a1191d77f2e0b2f29_l-4965564-images-thumbs&n=13")}
+    .kid2{background-image:url("https://avatars.mds.yandex.net/i?id=f40a8aab6f1eaaa9bbda5832cebeb592_l-8497411-images-thumbs&n=13")}
+    .seeText{
+      text-align:center;
+      margin-top:10px;
+      font-family:var(--serif);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:12px;
+      opacity:.92;
+    }
+
+    /* --- floating action button (как на скриншоте) --- */
+    .fab{
+      position:fixed;
+      right:16px;
+      bottom:18px;
+      width:62px;
+      height:62px;
+      border-radius:18px;
+      background:rgba(122,15,27,.96);
+      box-shadow:0 16px 40px rgba(0,0,0,.28);
+      display:grid;
+      place-items:center;
+      z-index:50;
+      border:none;
+      cursor:pointer;
+      padding:0;
+      line-height:0;
+    }
+    .fab svg{
+      display:block;
+      width:30px;
+      height:30px;
+      fill:#000000;
+      opacity:.87;
+    }
+    .fab:active{ transform:translateY(1px) }
+
+    /* --- modal (легкая функциональность) --- */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(14,10,10,.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:60;
+    }
+    .modal[aria-hidden="false"]{display:flex}
+    .modal__panel{
+      width:min(420px, 100%);
+      background:rgba(247,241,232,.98);
+      border-radius:20px;
+      border:1px solid rgba(0,0,0,.14);
+      box-shadow:0 22px 60px rgba(0,0,0,.30);
+      padding:14px;
+    }
+    .modal__h{
+      font-family:var(--serif);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:14px;
+      text-align:center;
+      margin:4px 0 10px;
+      color:rgba(42,37,36,.86);
+    }
+    .modal__t{
+      margin:0;
+      font-size:12px;
+      line-height:1.65;
+      color:#6a5a57;
+      text-align:center;
+    }
+    .modal__actions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(0,0,0,.12);
+      background:rgba(255,255,255,.82);
+      color:var(--ink);
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:600;
+      font-size:12px;
+      letter-spacing:.06em;
+      cursor:pointer;
+      box-shadow:0 12px 26px rgba(20,22,26,.12);
+      text-decoration:none;
+    }
+    .btn--primary{
+      background:linear-gradient(180deg, rgba(122,15,27,.96) 0%, rgba(94,11,20,.96) 100%);
+      border-color:rgba(255,255,255,.18);
+      color:#fff;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <!-- HEADER / HERO -->
+    <header class="hero" aria-label="Приглашение">
+      <div class="envelope">
+        <div class="envelope__shape" aria-hidden="true">
+          <div class="card" aria-label="Карточка с именами">
+            <div class="card__title">Wedding</div>
+            <p class="card__names">Карина · Ян</p>
+            <div class="card__date">25.05.25</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section intro">
+        <div class="inviteTitle script">Приглашение!</div>
+        <p class="t">
+          С огромной радостью хотим сообщить:
+          <br /><br />
+          Этот день станет для нас одним из самых важных и счастливых в жизни, и мы
+          приглашаем вас разделить с нами её прекрасные мгновения.
+          <br />
+          Этот особенный момент — день нашей свадьбы!
+        </p>
+      </div>
+
+      <div class="archWrap" aria-label="Фото пары">
+        <div class="arch" role="img" aria-label="Фотография пары в арке"></div>
+      </div>
+    </header>
+
+    <!-- PROGRAM / CALENDAR -->
+    <section class="wineBand" aria-label="Wedding program">
+      <div class="script center" style="font-size:34px; margin:4px 0 6px;">Wedding program</div>
+
+      <div class="week" aria-hidden="true">
+        <div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
+      </div>
+      <div class="days" aria-hidden="true">
+        <div>21</div><div>22</div><div>23</div><div>24</div><div class="active">25</div><div>26</div><div>27</div>
+      </div>
+
+      <div class="timeline" role="list" aria-label="Тайминг">
+        <div class="row" role="listitem">
+          <div class="time">14:00</div>
+          <div class="event">Сбор гостей и welcome‑зона</div>
+        </div>
+        <div class="row" role="listitem">
+          <div class="time">15:30</div>
+          <div class="event">Церемония бракосочетания</div>
+        </div>
+        <div class="row" role="listitem">
+          <div class="time">17:00</div>
+          <div class="event">Поздравления и фотосессия</div>
+        </div>
+        <div class="row" role="listitem">
+          <div class="time">18:30</div>
+          <div class="event">Банкет и программа</div>
+        </div>
+        <div class="row" role="listitem">
+          <div class="time">21:00</div>
+          <div class="event">Танцы, торт и финал вечера</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION + WISHES + DETAILS (floral blocks) -->
+    <section class="section floral" aria-label="Локация и пожелания">
+      <div class="miniTitle">Локация</div>
+      <div class="stamp" aria-label="Фото места">
+        <div class="stamp__frame">
+          <div class="stamp__photo" role="img" aria-label="Фото ресторана"></div>
+        </div>
+        <div class="stamp__cap">AVA‑Bistro — Цветной бульвар, 2</div>
+      </div>
+      <p class="t center" style="max-width:360px; margin:0 auto;">
+        Будем счастливы видеть вас, почувствовать вашу поддержку и вместе создать тёплые воспоминания этого дня.
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="postcard" aria-label="Ужин и гости">
+        <div class="miniTitle" style="margin-bottom:6px;">Ужин</div>
+        <p class="t center">
+          Дорогие семьи, друзья!<br />
+          Мы будем рады, что вы будете рядом в этот день.
+          <br /><br />
+          Пожалуйста, не забудьте заполнить короткую анкету ниже — так нам будет проще продумать детали.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="postcard" aria-label="Детали и подарки">
+        <div class="miniTitle" style="margin-bottom:6px;">Детали</div>
+        <p class="t center">
+          А если вы всё же захотите поддержать нас подарком — будем благодарны за вклад “на мечту”.
+          <br />
+          Так вы поможете нам приблизиться к новым впечатлениям и совместным путешествиям.
+        </p>
+      </div>
+    </section>
+
+    <!-- DRESS CODE (как отдельная бордовая секция на скрине 3-й экран) -->
+    <section class="collageWrap" aria-label="Дресс-код">
+      <div class="script center" style="font-size:34px; margin:4px 0 8px;">Dress code</div>
+      <p class="t center" style="max-width:360px; margin:0 auto;">
+        Мы хотим, чтобы этот день был стильным и гармоничным, поэтому просим поддержать
+        спокойную палитру и аккуратную классику.
+      </p>
+      <p class="t center" style="max-width:360px; margin:10px auto 0;">
+        Девушкам подойдут платья или элегантные костюмы. Мужчинам — светлая рубашка/поло и классические брюки.
+      </p>
+
+      <div class="collage" aria-label="Коллаж фотографий (пример)">
+        <button class="ph ph1" type="button" aria-label="Фото 1"></button>
+        <button class="ph ph2" type="button" aria-label="Фото 2"></button>
+        <button class="ph ph3" type="button" aria-label="Фото 3"></button>
+        <button class="ph ph4" type="button" aria-label="Фото 4"></button>
+        <button class="ph ph5" type="button" aria-label="Фото 5"></button>
+        <button class="ph ph6" type="button" aria-label="Фото 6"></button>
+        <button class="ph ph7" type="button" aria-label="Фото 7"></button>
+        <button class="ph ph8" type="button" aria-label="Фото 8"></button>
+        <button class="ph ph9" type="button" aria-label="Фото 9"></button>
+      </div>
+    </section>
+
+    <!-- SEE YOU -->
+    <section class="seeYou" aria-label="До встречи">
+      <div class="script center" style="font-size:34px; margin:4px 0 10px;">До встречи!</div>
+
+      <div class="seeCard" aria-label="Карточка финала">
+        <div class="kids" aria-label="Два фото">
+          <div class="kid kid1" role="img" aria-label="Фото 1"></div>
+          <div class="kid kid2" role="img" aria-label="Фото 2"></div>
+        </div>
+        <div class="seeText">Будем рады видеть вас на нашей свадьбе!</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const fab = document.getElementById('fab');
+    const closeBtn = document.getElementById('close');
+
+    function openModal() { modal.setAttribute('aria-hidden', 'false'); }
+    function closeModal() { modal.setAttribute('aria-hidden', 'true'); }
+
+    fab.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Click any collage photo -> open same modal (как быстрый CTA)
+    document.querySelectorAll('.ph').forEach((btn) => btn.addEventListener('click', openModal));
+  </script>
+</body>
+</html>
+
